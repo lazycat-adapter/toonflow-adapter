@@ -6,7 +6,7 @@ source:
     revision: 51faf98863adbcdfce8058bd8cf01cc772f4f53f
     tag: v2.1.0
 fingerprint: sha256:a7df3df873fb19446464414e910601442db6affc85154c39747bd54417363474
-status: packaged
+status: submitted
 images:
     - id: web
       source_ref: ghcr.io/lazycat-adapter/toonflow-adapter:2.1.1-a7df3df873fb@sha256:761e4115928bda0efdaa50cfc081d575e81a836b85c33a46e47784d1d1ecbb95
@@ -18,3 +18,18 @@ application:
     lpk_sha256: 8c1f97e68a67126082c63d5d237db48e9d144931e9b325bd66569b236eadd291
     changelog: "Upstream 2.1.1\n## \U0001F4E6 下载指南\n\n选择你的设备对应的安装包，点击即可下载：\n\n| 你的设备 | 下载 |\n| --- | --- |\n| \U0001F4BB Windows（Intel / AMD，x64） | [⬇️ 下载 Windows x64 安装包](https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.1.0/toonflow-2.1.0-Setup.exe) |\n| \U0001F4BB Windows（ARM64） | [⬇️ 下载 Windows ARM64 安装包](https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.1.0/toonflow-2.1.0-win-arm64-Setup.exe) |\n| \U0001F34E Mac（M 系列芯片） | [⬇️ 下载 M 系列 Mac 安装包](https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.1.0/toonflow-2.1.0-macos-arm64.pkg) |\n| \U0001F34E Mac（Intel 芯片） | [⬇️ 下载 Intel Mac 安装包](https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.1.0/toonflow-2.1.0-macos-x64.pkg) |\n| \U0001F427 Linux（Intel / AMD，x64） | [⬇️ 下载 Linux x64 DEB](https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.1.0/toonflow-2.1.0-linux-x64.deb) |\n| \U0001F427 Linux（ARM64） | [⬇️ 下载 Linux ARM64 DEB](https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.1.0/toonflow-2.1.0-linux-arm64.deb) |\n| \U0001F4F1 Android（ARM64，Android 8 及以上） | [⬇️ 下载 Android APK](https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.1.0/toonflow-2.1.0-android-arm64.apk) |\n\n> \U0001F4A1 手动安装请选择上表中的链接。下方其他文件供软件自动更新使用。\n\n## \U0001F680 安装说明\n\n- \U0001F4BB **Windows**：双击下载的安装包，按提示完成安装。\n- \U0001F34E **Mac（macOS 14 及以上）**：双击下载的 `.pkg`，按提示继续安装；安装期间会自动下载并准备必要运行时，完成后从“应用程序”打开 Toonflow。\n- \U0001F427 **Linux（Ubuntu 24.04 / Debian 13 及以上）**：需要 glibc 2.39 及以上，Ubuntu 22.04、Debian 12 暂不支持。选择对应架构的 DEB，在下载目录执行 `sudo apt install ./toonflow-版本号-linux-架构.deb`。安装后可在「设置 → 关于」更新；使用 2.0.10 的用户需先手动覆盖安装一次。\n- \U0001F4F1 **Android**：在手机上打开 APK，按系统提示允许此来源安装应用。后续版本可直接覆盖安装。\n\n两种 Mac 应用使用 Developer ID Application 签名，PKG 安装包使用 Developer ID Installer 签名，并完成 Apple 公证。首次打开时，macOS 仍可能提示确认打开从互联网下载的应用。\n旧版 Intel Mac 客户端首次迁移到统一 SDK 版本时，请下载完整 PKG 覆盖安装；旧版增量更新不能直接迁移。安装前请退出应用并备份原数据目录。\n\n---\n\n\n## What's Changed\n* feat: 新增 cli 协议，支持通过 dsh 命令行作为文本模型供应商 by @James991116 in https://github.com/HBAI-Ltd/Toonflow-app/pull/431\n* server: return 400 for EISDIR file errors by @CJstate in https://github.com/HBAI-Ltd/Toonflow-app/pull/441\n\n## New Contributors\n* @James991116 made their first contribution in https://github.com/HBAI-Ltd/Toonflow-app/pull/431\n* @CJstate made their first contribution in https://github.com/HBAI-Ltd/Toonflow-app/pull/441\n\n**Full Changelog**: https://github.com/HBAI-Ltd/Toonflow-app/compare/v2.0.12...v2.1.0"
 packaged_at: 2026-12-22T06:31:33.33499184Z
+reviews:
+    - id: 25904
+      source:
+        kind: git
+        version: 2.1.0
+        ref: refs/tags/v2.1.0
+        revision: 51faf98863adbcdfce8058bd8cf01cc772f4f53f
+        tag: v2.1.0
+      fingerprint: sha256:a7df3df873fb19446464414e910601442db6affc85154c39747bd54417363474
+      application_version: 2.1.1
+      lpk_sha256: 8c1f97e68a67126082c63d5d237db48e9d144931e9b325bd66569b236eadd291
+      status: waiting
+      created_at: 2026-12-22T06:32:24.973Z
+      submitted_at: 2026-12-22T06:32:25.102418438Z
+      checked_at: 2026-12-22T06:32:25.102418916Z
