@@ -1,0 +1,68 @@
+build:
+    prepare:
+        command: |-
+            set -eu
+            dockerfile="$LAZYCAT_SOURCE_DIR/Dockerfile"
+            if [ -d image ]; then rm -rf "$LAZYCAT_SOURCE_DIR/.cloner-image" && mkdir -p "$LAZYCAT_SOURCE_DIR/.cloner-image" && cp -R image/. "$LAZYCAT_SOURCE_DIR/.cloner-image/"; fi
+            if [ -f image/Dockerfile ]; then mkdir -p "$LAZYCAT_SOURCE_DIR/.cloner-image" && cp image/Dockerfile "$LAZYCAT_SOURCE_DIR/.cloner-image/Dockerfile" && dockerfile="$LAZYCAT_SOURCE_DIR/.cloner-image/Dockerfile"; fi
+            docker buildx build --platform "$LAZYCAT_TARGET_PLATFORM" --provenance=false --sbom=false --label "org.opencontainers.image.revision=${LAZYCAT_SOURCE_REVISION}" ${GITHUB_REPOSITORY:+--label "org.opencontainers.image.source=${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY}"} --tag "$LAZYCAT_OUTPUT_IMAGE" --push -f "$dockerfile" "$LAZYCAT_SOURCE_DIR"
+        mode: command
+        output_image: ghcr.io/lazycat-adapter/toonflow-adapter:{version}-{fingerprint}
+    run_buildscript: false
+    toolchains:
+        - kind: docker
+changelog:
+    git_url: https://github.com/HBAI-Ltd/Toonflow-app
+    mode: github-release
+images:
+    - delivery:
+        mode: lazycat
+      id: web
+      service: web
+      target: service
+project:
+    build_config: cloner-metadata.yml
+    output: dist/application.lpk
+    package_file: package.yml
+    root: .
+    target_arch: amd64
+source:
+    kind: git
+    select:
+        channel: stable
+        exclude_regex: (?i)(alpha|beta|rc|dev|preview|canary|nightly)
+        strategy: semver-tag
+        tag_regex: ^v?[0-9]+[.][0-9]+[.][0-9]+$
+    url: https://github.com/HBAI-Ltd/Toonflow-app
+state:
+    file: .lazycat-action.lock.yml
+stores:
+    official:
+        application:
+            brief: 面向动画与视频创作的 AI 工作台。
+            description: Toonflow 是面向动画与视频创作的 AI 工作流应用，提供可视化画布、智能体协作、素材处理与内容生成能力。每位用户使用独立的个人实例，项目与生成数据保存在持久化目录中。
+            keywords: Toonflow,AI动画,AI视频,智能体,画布,视频生成
+            language: zh
+            name: Toonflow
+            screenshot_pc_files:
+                - screenshots/pc-1.png
+                - screenshots/pc-2.png
+            source: https://github.com/HBAI-Ltd/Toonflow-app
+            source_author: HBAI-Ltd
+            support_mobile: false
+            support_pc: true
+        changelog_locales:
+            - en
+        continue_if_newer_version: true
+        create_if_missing: true
+        enabled: true
+        retry:
+            enabled: true
+            initial_delay: 2s
+            max_attempts: 5
+            max_delay: 30s
+        skip_if_version_exists: true
+update:
+    allow_downgrade: false
+    strategy: publish
+version: 2

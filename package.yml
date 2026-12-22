@@ -1,0 +1,18 @@
+author: HBAI-Ltd
+description: 面向动画与视频创作的 AI 工作台。
+homepage: https://github.com/HBAI-Ltd/Toonflow-app
+license: MIT
+locales:
+    en-US:
+        description: An AI workspace for animation and video creation.
+        name: Toonflow
+    zh-CN:
+        description: 面向动画与视频创作的 AI 工作台。
+        name: Toonflow
+min_os_version: 1.5.0
+name: Toonflow
+package: peter.lazycat.app.toonflow
+unsupported_platforms:
+    - ios
+    - android
+version: 2.1.0
