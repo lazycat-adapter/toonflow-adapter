@@ -38,19 +38,6 @@ state:
     file: .lazycat-action.lock.yml
 stores:
     official:
-        application:
-            brief: 面向动画与视频创作的 AI 工作台。
-            description: Toonflow 是面向动画与视频创作的 AI 工作流应用，提供可视化画布、智能体协作、素材处理与内容生成能力。每位用户使用独立的个人实例，项目与生成数据保存在持久化目录中。
-            keywords: Toonflow,AI动画,AI视频,智能体,画布,视频生成
-            language: zh
-            name: Toonflow
-            screenshot_pc_files:
-                - screenshots/pc-1.png
-                - screenshots/pc-2.png
-            source: https://github.com/HBAI-Ltd/Toonflow-app
-            source_author: HBAI-Ltd
-            support_mobile: false
-            support_pc: true
         changelog_locales:
             - en
         continue_if_newer_version: true
