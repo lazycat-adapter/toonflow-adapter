@@ -249,8 +249,8 @@ services:
       - TOONFLOW_DATA_DIR=/app/data
       - TOONFLOW_SERVER_PORT=3000
       - TZ=Asia/Shanghai
-    # upstream: ghcr.io/lazycat-adapter/toonflow-adapter:2.1.1-a7df3df873fb@sha256:761e4115928bda0efdaa50cfc081d575e81a836b85c33a46e47784d1d1ecbb95
-    image: registry.lazycat.cloud/peter/lazycat-adapter/toonflow-adapter:921fa8c45ae1d5a6
+    # upstream: ghcr.io/lazycat-adapter/toonflow-adapter:2.2.0-4efe81e87833@sha256:8e9ab894f40abdf38850e29b0c37264601698d4d911786612a59a12f2488955b
+    image: registry.lazycat.cloud/peter/lazycat-adapter/toonflow-adapter:883bd46bebd2e1ec
     setup_script: mkdir -p /app/data/workspaces/myProject
     user: "0:0"
 usage: 打开应用即可进入个人 Toonflow 工作台。每位用户拥有独立实例，数据保存在 /lzcapp/var/web（容器内 /app/data）。首次使用时请按应用内提示完成后续配置。
