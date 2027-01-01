@@ -6,7 +6,7 @@ source:
     revision: 0f38ac1230179ee64445e81625e397d17d1a36b8
     tag: v2.2.0
 fingerprint: sha256:4efe81e87833f0ae19c090f5ef287ed57819910808ad8909f9ec3428a4ebbcfa
-status: packaged
+status: submitted
 images:
     - id: web
       source_ref: ghcr.io/lazycat-adapter/toonflow-adapter:2.2.0-4efe81e87833@sha256:8e9ab894f40abdf38850e29b0c37264601698d4d911786612a59a12f2488955b
@@ -34,3 +34,17 @@ reviews:
       created_at: 2026-12-22T06:32:24.973Z
       submitted_at: 2026-12-22T06:32:25.102418438Z
       checked_at: 2026-12-23T10:10:40.798818587Z
+    - id: 27068
+      source:
+        kind: git
+        version: 2.2.0
+        ref: refs/tags/v2.2.0
+        revision: 0f38ac1230179ee64445e81625e397d17d1a36b8
+        tag: v2.2.0
+      fingerprint: sha256:4efe81e87833f0ae19c090f5ef287ed57819910808ad8909f9ec3428a4ebbcfa
+      application_version: 2.2.0
+      lpk_sha256: d6e7680c7628d5f25454193858e9f738d4dc0dd9c50cc4964bd410ddec904abe
+      status: waiting
+      created_at: 2027-01-01T11:21:07.519Z
+      submitted_at: 2027-01-01T11:21:07.647053921Z
+      checked_at: 2027-01-01T11:21:07.647054819Z
